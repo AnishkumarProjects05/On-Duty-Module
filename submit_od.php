@@ -8,7 +8,7 @@ try {
         exit('Method Not Allowed');
     }
 
-    $conn = new mysqli('localhost', 'root', '', 'college_db');
+    $conn = new mysqli('localhost', 'root', '', 'college_db', 3307);
     $conn->set_charset('utf8mb4');
 
     // --- Student Info ---
@@ -154,6 +154,7 @@ try {
                 $stmt_email->close();
 
                 if ($mentor_email) {
+                    file_put_contents('mail_debug.log', date('[Y-m-d H:i:s] ') . "Attempting to send notification to Team Member ($m_name) Mentor: $m_mentor ($mentor_email)\n", FILE_APPEND);
                     $formData = [
                         'mentor_email' => $mentor_email,
                         'mentor' => $m_mentor,
@@ -161,6 +162,7 @@ try {
                     sendOdNotification($formData, $od_id);
                     $notified_mentors[] = $m_mentor;
                 } else {
+                    file_put_contents('mail_debug.log', date('[Y-m-d H:i:s] ') . "ERROR: Mentor email NOT found for team member's mentor: $m_mentor\n", FILE_APPEND);
                     error_log("Mentor email not found for team member mentor: " . $m_mentor);
                 }
             }
@@ -180,6 +182,7 @@ try {
         $stmt_main->close();
 
         if ($mentor_email_main) {
+            file_put_contents('mail_debug.log', date('[Y-m-d H:i:s] ') . "Attempting to send notification to Main Applicant Mentor: $mentor ($mentor_email_main)\n", FILE_APPEND);
             $formData = [
                 'mentor_email' => $mentor_email_main,
                 'mentor' => $mentor,
@@ -187,6 +190,7 @@ try {
             sendOdNotification($formData, $od_id);
             $notified_mentors[] = $mentor;
         } else {
+            file_put_contents('mail_debug.log', date('[Y-m-d H:i:s] ') . "ERROR: Mentor email NOT found for main applicant's mentor: $mentor\n", FILE_APPEND);
             error_log("Mentor email not found for main applicant mentor: " . $mentor);
         }
     }

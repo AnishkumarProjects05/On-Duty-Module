@@ -50,7 +50,7 @@ header("Expires: 0"); // Proxies.
 
 
 try {
-    $conn = new mysqli('localhost', 'root', '', 'college_db');
+    $conn = new mysqli('localhost', 'root', '', 'college_db', '3307');
     $conn->set_charset('utf8mb4');
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -85,7 +85,7 @@ try {
                 $user = $result->fetch_assoc();
 
                 // Verify password
-                if (password_verify($password, $user['password'])) {
+                if (md5($password) === $user['password']) {
 
                     // --- SET SESSION VARIABLES ---
                     $_SESSION['user'] = $user;
@@ -140,7 +140,7 @@ try {
         }
     }
 } catch (Exception $e) {
-    $error = "❌ Error: " . $e->getMessage();
+    $error = "❌ Error at exception: " . $e->getMessage();
 }
 ?>
 
@@ -241,24 +241,17 @@ try {
 
                         <div class="d-grid">
                             <button type="submit" class="btn btn-primary">Login</button>
-                            <a href="http://localhost/OD-Module/sign_up.php"
-                                class=" mt-2 btn btn-outline-secondary border-color-blue">
-                                Signup
-                            </a>
+
                         </div>
                     </form>
 
-                    <div class="text-center mt-3">
-                        <a href="forgot_password.php" class="text-decoration-none">
-                            Forget Password
-                        </a>
-                    </div>
+
 
                 </div>
             </div>
         </div>
         <div class="footer">
-            <h6>💻 A Product From Computer Science Engineering Student 💻</h6>
+            <h6>💻 Developed by Computer Science Engineering Student 💻</h6>
         </div>
     </div>
     <script>

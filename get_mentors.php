@@ -12,7 +12,7 @@ $year = $_GET['year'];
 $department = $_GET['department'];
 $section = $_GET['section'];
 
-$conn = new mysqli('localhost', 'root', '', 'college_db');
+$conn = new mysqli('localhost', 'root', '', 'college_db', 3307);
 $conn->set_charset('utf8mb4');
 
 $sql = "SELECT name FROM mentors 

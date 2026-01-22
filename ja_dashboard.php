@@ -20,7 +20,7 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
     $teamData = [];
 
     try {
-        $conn = new mysqli('localhost', 'root', '', 'college_db');
+        $conn = new mysqli('localhost', 'root', '', 'college_db', 3307);
         $conn->set_charset('utf8mb4');
 
         // --- MODIFIED: Fetch OD Applications with Filters ---
@@ -193,7 +193,7 @@ $applications = [];
 $teamData = [];
 
 try {
-    $conn = new mysqli('localhost', 'root', '', 'college_db');
+    $conn = new mysqli('localhost', 'root', '', 'college_db', 3307);
     $conn->set_charset('utf8mb4');
 
     // --- MODIFIED: Fetch OD Applications with Filters ---

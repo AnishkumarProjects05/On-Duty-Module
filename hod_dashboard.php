@@ -24,7 +24,7 @@ $search = $_GET['search'] ?? '';
 $monthFilter = $_GET['month'] ?? '';
 
 try {
-    $conn = new mysqli('localhost', 'root', '', 'college_db');
+    $conn = new mysqli('localhost', 'root', '', 'college_db', 3307);
     $conn->set_charset('utf8mb4');
 
     // ✅ Handle HOD override for individual team members
@@ -109,11 +109,13 @@ try {
                                 OD Management System
                             ";
 
+                            file_put_contents('mail_debug.log', date('[Y-m-d H:i:s] ') . "Attempting to send Technician Notification to: $techName ($techEmail) | Subject: $subject\n", FILE_APPEND);
                             sendEmailToHOD($techEmail, $techName, $subject, $body, $hodEmail, $hodName);
 
                             // var_dump("DEBUG: Mail function called. Check your technician's inbox and your PHP error log.");
 
                         } else {
+                            file_put_contents('mail_debug.log', date('[Y-m-d H:i:s] ') . "ERROR: Missing emails for Technician notification. Tech: " . ($techEmail ?? 'Missing') . ", HOD: " . ($hodEmail ?? 'Missing') . "\n", FILE_APPEND);
                             // var_dump("DEBUG: Email NOT sent. Missing technician or HOD email.");
                         }
                     } else {

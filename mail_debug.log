@@ -1,0 +1,23 @@
+[2026-01-21 11:22:58] Attempting to send notification to Main Applicant Mentor: Swarna Sudha (953623104007@ritrjpm.ac.in)
+[2026-01-21 11:23:00] ERROR: Mentor notification failed. Error: SMTP Error: Could not authenticate.
+[2026-01-22 08:14:11] Attempting to send notification to Main Applicant Mentor: Swarna Sudha (953623104007@ritrjpm.ac.in)
+[2026-01-22 08:16:12] Attempting to send notification to Main Applicant Mentor: Swarna Sudha (953623104007@ritrjpm.ac.in)
+[2026-01-22 08:19:11] Attempting to send HOD Notification to: Vijayalakshmi K (anishrkumar2k5@gmail.com) | Subject: Mentor Swarna Sudha has accepted an Individual OD Application (ID: 162)
+[2026-01-22 08:24:30] Attempting to send Technician Notification to: Suresh  Kumar (953623104007@ritrjpm.ac.in) | Subject: Lab Booking Required for Internal OD (ID: 162)
+[2026-01-22 08:26:18] Attempting to send notification to Main Applicant Mentor: Swarna Sudha (953623104007@ritrjpm.ac.in)
+[2026-01-22 08:39:02] Attempting to send notification to Main Applicant Mentor: Swarna Sudha (953623104007@ritrjpm.ac.in)
+[2026-01-22 09:36:22] Attempting to send notification to Main Applicant Mentor: Swarna Sudha (953623104007@ritrjpm.ac.in)
+[2026-01-22 09:37:51] Attempting to send HOD Notification to: Vijayalakshmi K (anishrkumar2k5@gmail.com) | Subject: Mentor Swarna Sudha has accepted an Individual OD Application (ID: 165)
+[2026-01-22 09:39:09] Attempting to send Technician Notification to: Suresh  Kumar (953623104007@ritrjpm.ac.in) | Subject: Lab Booking Required for Internal OD (ID: 165)
+[2026-01-22 09:43:10] Attempting to send notification to Team Member (Lalith Krishnan) Mentor: Swarna Sudha (953623104007@ritrjpm.ac.in)
+[2026-01-22 09:43:14] ERROR: Mentor email NOT found for main applicant's mentor: Vijay Amala Devi
+[2026-01-22 09:46:29] Attempting to send HOD Notification to: Vijayalakshmi K (anishrkumar2k5@gmail.com) | Subject: Mentor Swarna Sudha has accepted a Team OD Application (ID: 166)
+[2026-01-22 10:12:38] ERROR: Mentor email NOT found for team member's mentor: Vijay Amala Devi
+[2026-01-22 10:12:38] Attempting to send notification to Main Applicant Mentor: Swarna Sudha (953623104007@ritrjpm.ac.in)
+[2026-01-22 10:18:28] ERROR: Mentor email NOT found for team member's mentor: Vijay Amala Devi
+[2026-01-22 10:18:28] Attempting to send notification to Main Applicant Mentor: Swarna Sudha (953623104007@ritrjpm.ac.in)
+[2026-01-22 10:24:17] Attempting to send notification to Team Member (Joshua) Mentor: Vijay Amala Devi (anishkumarfrom2k5@gmail.com)
+[2026-01-22 10:24:21] Attempting to send notification to Main Applicant Mentor: Swarna Sudha (953623104007@ritrjpm.ac.in)
+[2026-01-22 10:26:56] Attempting to send notification to Team Member (Anish Kumar) Mentor: Vijay Amala Devi (anishkumarfrom2k5@gmail.com)
+[2026-01-22 10:27:01] Attempting to send notification to Main Applicant Mentor: Swarna Sudha (953623104007@ritrjpm.ac.in)
+[2026-01-22 10:27:54] Sending HOD Notification: OD 170 strictly approved by all mentors.

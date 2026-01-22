@@ -57,7 +57,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $user = $result->fetch_assoc();
 
         // Hash the entered password with SHA256
-        $input_password_hash = hash('sha256', trim($password));
+        $input_password_hash = hash('md5', trim($password));
 
         // Compare the hashes
         if ($input_password_hash === strtolower($user['password'])) {
