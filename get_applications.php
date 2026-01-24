@@ -10,7 +10,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'student') {
 
 $studentRegNo = $_SESSION['register_no'];
 
-$conn = new mysqli('localhost', 'root', '', 'college_db');
+$conn = new mysqli('localhost', 'root', '', 'college_db', 3307);
 $conn->set_charset('utf8mb4');
 
 $sql = "

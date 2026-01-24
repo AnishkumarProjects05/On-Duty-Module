@@ -4,7 +4,7 @@ mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 try {
     // NOTE: Replace "root" and "" with your actual database credentials if different
-    $conn = new mysqli("localhost", "root", "", "college_db");
+    $conn = new mysqli("localhost", "root", "", "college_db", 3307);
     $conn->set_charset("utf8mb4");
 } catch (Exception $e) {
     // Enhanced error message for clarity

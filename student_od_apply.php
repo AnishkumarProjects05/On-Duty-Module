@@ -1,6 +1,47 @@
 <?php
 require_once __DIR__ . '/includes/session_manager.php';
 
+// Handle AJAX request for fetching student details
+if (isset($_GET['action']) && $_GET['action'] === 'get_student_details') {
+    header('Content-Type: application/json');
+
+    $registerNo = $_GET['register_no'] ?? '';
+
+    if (empty($registerNo)) {
+        echo json_encode(['error' => 'Register number is required']);
+        exit;
+    }
+
+    try {
+        $conn = new mysqli('localhost', 'root', '', 'college_db', '3307');
+        $conn->set_charset('utf8mb4');
+
+        $stmt = $conn->prepare("SELECT name, year, department, section FROM students WHERE register_no = ?");
+        $stmt->bind_param("s", $registerNo);
+        $stmt->execute();
+        $result = $stmt->get_result();
+
+        if ($result->num_rows === 1) {
+            $student = $result->fetch_assoc();
+            echo json_encode([
+                'success' => true,
+                'name' => $student['name'],
+                'year' => $student['year'],
+                'department' => $student['department'],
+                'section' => $student['section']
+            ]);
+        } else {
+            echo json_encode(['success' => false, 'error' => 'Student not found']);
+        }
+
+        $stmt->close();
+        $conn->close();
+    } catch (Exception $e) {
+        echo json_encode(['success' => false, 'error' => 'Database error: ' . $e->getMessage()]);
+    }
+    exit;
+}
+
 // Check if user is logged in as student
 if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'student') {
     header("Location: loginin.php");
@@ -260,28 +301,28 @@ $section = $student['section'] ?? ''; // Assuming 'section' column exists
         <h6 class="fw-bold text-secondary mb-3">Team Member ${i + 1}</h6>
         <div class="row g-3 mb-2">
           <div class="col-md-6">
-            <label class="form-label fw-semibold">Name</label>
-            <input type="text" class="form-control" name="member_name_${i}" required>
+            <label class="form-label fw-semibold">Register No.</label>
+            <input type="text" class="form-control member-regno" name="member_regno_${i}" data-index="${i}" placeholder="Enter Register Number" required>
           </div>
           <div class="col-md-6">
-            <label class="form-label fw-semibold">Register No.</label>
-            <input type="number" class="form-control" name="member_regno_${i}" required>
+            <label class="form-label fw-semibold">Name</label>
+            <input type="text" class="form-control member-name" name="member_name_${i}" data-index="${i}" readonly required>
           </div>
         </div>
         <div class="row g-3 mb-2">
           <div class="col-md-4">
             <label class="form-label fw-semibold">Year</label>
-            <select class="form-select member-year" name="member_year_${i}" data-index="${i}" required>
+            <select class="form-select member-year" name="member_year_${i}" data-index="${i}" required disabled>
               <option value="">Select Year</option>
-              <option>1st Year</option>
-              <option>2nd Year</option>
-              <option>3rd Year</option>
-              <option>4th Year</option>
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option>4</option>
             </select>
           </div>
           <div class="col-md-4">
             <label class="form-label fw-semibold">Department</label>
-            <select class="form-select member-dept" name="member_department_${i}" data-index="${i}" required>
+            <select class="form-select member-dept" name="member_department_${i}" data-index="${i}" required disabled>
               <option value="">Select Dept</option>
               <option>CSE</option>
               <option>ECE</option>
@@ -292,7 +333,7 @@ $section = $student['section'] ?? ''; // Assuming 'section' column exists
           </div>
           <div class="col-md-2">
             <label class="form-label fw-semibold">Section</label>
-            <select class="form-select member-section" name="member_section_${i}" data-index="${i}" required>
+            <select class="form-select member-section" name="member_section_${i}" data-index="${i}" required disabled>
               <option value="">Select Section</option>
               <option>A</option>
               <option>B</option>
@@ -309,6 +350,19 @@ $section = $student['section'] ?? ''; // Assuming 'section' column exists
       </div>`;
             }
 
+            // Add event listener for register number autofill
+            document.querySelectorAll(".member-regno").forEach((input) => {
+                input.addEventListener("blur", () => {
+                    const i = input.dataset.index;
+                    const registerNo = input.value.trim();
+
+                    if (registerNo) {
+                        fetchStudentDetails(i, registerNo);
+                    }
+                });
+            });
+
+            // Add event listeners for year, dept, section changes to fetch mentors
             document.querySelectorAll(".member-year, .member-dept, .member-section").forEach((select) => {
                 select.addEventListener("change", () => {
                     const i = select.dataset.index;
@@ -316,6 +370,48 @@ $section = $student['section'] ?? ''; // Assuming 'section' column exists
                 });
             });
         });
+
+        // Function to fetch student details by register number
+        function fetchStudentDetails(i, registerNo) {
+            const nameInput = document.querySelector(`input[name="member_name_${i}"]`);
+            const yearSelect = document.querySelector(`select[name="member_year_${i}"]`);
+            const deptSelect = document.querySelector(`select[name="member_department_${i}"]`);
+            const sectionSelect = document.querySelector(`select[name="member_section_${i}"]`);
+
+            // Show loading state
+            nameInput.value = "Loading...";
+
+            fetch(`student_od_apply.php?action=get_student_details&register_no=${registerNo}`)
+                .then((res) => res.json())
+                .then((data) => {
+                    if (data.success) {
+                        // Autofill the fields
+                        nameInput.value = data.name;
+                        yearSelect.value = data.year;
+                        deptSelect.value = data.department;
+                        sectionSelect.value = data.section;
+
+                        // Enable the select fields
+                        yearSelect.disabled = false;
+                        deptSelect.disabled = false;
+                        sectionSelect.disabled = false;
+
+                        // Fetch mentors automatically after autofill
+                        fetchMentorsForMember(i);
+                    } else {
+                        alert(`Student not found with Register No: ${registerNo}`);
+                        nameInput.value = "";
+                        yearSelect.value = "";
+                        deptSelect.value = "";
+                        sectionSelect.value = "";
+                    }
+                })
+                .catch((err) => {
+                    console.error(err);
+                    alert("Error fetching student details. Please try again.");
+                    nameInput.value = "";
+                });
+        }
 
         function fetchMentorsForMember(i) {
             const year = document.querySelector(`select[name="member_year_${i}"]`).value;
