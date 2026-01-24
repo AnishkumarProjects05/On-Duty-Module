@@ -226,11 +226,11 @@ $section = $student['section'] ?? ''; // Assuming 'section' column exists
                                     <label class="form-label fw-semibold">Select Lab Name</label>
                                     <select class="form-select" name="labName">
                                         <option value="">Select Lab</option>
-                                        <option>AI Lab</option>
-                                        <option>IoT Lab</option>
-                                        <option>Network Lab</option>
-                                        <option>Hardware Lab</option>
-                                        <option>Data Science Lab</option>
+                                        <option>IOS Lab</option>
+                                        <option>CC4 Lab</option>
+                                        <option>Cloud Lab</option>
+                                        <option>Open Source Lab</option>
+                                        <option>HPC Lab</option>
                                     </select>
                                 </div>
                                 <div class="col-md-6 d-flex align-items-center mt-4">
